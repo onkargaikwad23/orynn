@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Wear the Universe</h1>
+        <p class="hero-subtitle">Clothing inspired by the cosmos, designed for those who believe in the power of the universe. Every piece carries an affirmation to remind you of your infinite potential.</p>
+        <div class="hero-cta">
+            <a href="/products" class="btn btn-primary">Explore Collection</a>
+            <a href="/about" class="btn btn-secondary">Our Story</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-section">
+    <div class="container">
+        <h2 class="section-title">Featured Collection</h2>
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <a href="/product/{{ product.id }}" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <span class="placeholder-icon">✦</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">{{ product.category }}</div>
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-description">{{ product.description[:100] }}{% if product.description|length > 100 %}...{% endif %}</p>
+                        <div class="product-footer">
+                            <span class="product-price">${{ "%.2f"|format(product.price) }}</span>
+                            <button class="btn btn-primary btn-small" onclick="event.preventDefault(); addToCart({{ product.id }}, '{{ product.name }}', {{ product.price }})">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="/products" class="btn btn-secondary">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- Brand Philosophy -->
+<section style="padding: 6rem 2rem; background: linear-gradient(180deg, var(--cosmic-purple) 0%, var(--deep-space) 100%);">
+    <div class="container" style="text-align: center; max-width: 800px;">
+        <h2 class="section-title">The Orynn Philosophy</h2>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+            Orynn was born from the belief that we are all connected to something greater than ourselves. 
+            The universe isn't just out there — it's within you. Every piece of clothing we create carries 
+            an affirmation, a reminder that you are made of stardust, that you are infinite, and that the 
+            cosmos flows through you.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div style="padding: 2rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 15px;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌌</div>
+                <h3 style="font-family: var(--font-display); margin-bottom: 0.5rem;">Cosmic Design</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Each design is inspired by the beauty and mystery of the universe.</p>
+            </div>
+            <div style="padding: 2rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 15px;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">✨</div>
+                <h3 style="font-family: var(--font-display); margin-bottom: 0.5rem;">Empowering Affirmations</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Every piece carries a message to remind you of your power.</p>
+            </div>
+            <div style="padding: 2rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 15px;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">♻️</div>
+                <h3 style="font-family: var(--font-display); margin-bottom: 0.5rem;">Sustainable</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Eco-friendly materials for a better planet and a brighter future.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

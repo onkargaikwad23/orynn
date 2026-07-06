@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="product-detail">
+    <div class="product-detail-container">
+        <div class="product-detail-image">
+            ✦
+        </div>
+        <div class="product-detail-info">
+            <div class="product-category">{{ product.category }}</div>
+            <h1>{{ product.name }}</h1>
+            <div class="product-detail-price">${{ "%.2f"|format(product.price) }}</div>
+            <p class="product-detail-desc">{{ product.description }}</p>
+            
+            <div class="quantity-selector">
+                <span style="color: var(--text-secondary); margin-right: 1rem;">Quantity:</span>
+                <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                <span class="qty-display" id="qtyDisplay">1</span>
+                <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            
+            <button class="btn btn-primary" onclick="addToCart({{ product.id }}, '{{ product.name }}', {{ product.price }})" style="width: 100%;">
+                Add to Cart — ${{ "%.2f"|format(product.price) }}
+            </button>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 15px;">
+                <h3 style="font-family: var(--font-display); margin-bottom: 0.5rem;">✨ Product Details</h3>
+                <ul style="color: var(--text-secondary); list-style: none; line-height: 2;">
+                    <li>✦ Premium quality fabric</li>
+                    <li>✦ Universe-inspired design</li>
+                    <li>✦ Empowering affirmation included</li>
+                    <li>✦ Eco-friendly packaging</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+let currentQty = 1;
+
+function changeQty(delta) {
+    currentQty = Math.max(1, currentQty + delta);
+    document.getElementById('qtyDisplay').textContent = currentQty;
+}
+
+// Override addToCart for this page to include quantity
+const originalAddToCart = window.addToCart;
+window.addToCart = function(id, name, price) {
+    const cart = JSON.parse(localStorage.getItem('orynnCart') || '[]');
+    const existing = cart.find(item => item.id === id);
+    
+    if (existing) {
+        existing.quantity += currentQty;
+    } else {
+        cart.push({ id, name, price, quantity: currentQty });
+    }
+    
+    localStorage.setItem('orynnCart', JSON.stringify(cart));
+    updateCartCount();
+    
+    // Show confirmation
+    const btn = document.querySelector('.btn-primary');
+    const originalText = btn.textContent;
+    btn.textContent = '✓ Added to Cart!';
+    btn.style.background = 'linear-gradient(135deg, var(--aurora-green), var(--star-gold))';
+    setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+    }, 2000);
+    
+    currentQty = 1;
+    document.getElementById('qtyDisplay').textContent = 1;
+};
+</script>
+{% endblock %}

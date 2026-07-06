@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="success-page">
+    <div class="success-icon">🌌</div>
+    <h1>Payment Successful!</h1>
+    <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 2rem;">
+        Thank you for your order! The universe has received your energy. ✨
+    </p>
+    
+    <div class="success-details">
+        <h3 style="font-family: var(--font-display); margin-bottom: 1rem;">Order Summary</h3>
+        <p><strong>Order Total:</strong> ${{ "%.2f"|format(order.total) }}</p>
+        <p><strong>Status:</strong> <span style="color: var(--aurora-green);">Completed</span></p>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+            A confirmation email has been sent to {{ order.customer_email }}
+        </p>
+    </div>
+    
+    <div style="margin-top: 2rem;">
+        <a href="/products" class="btn btn-primary">Continue Shopping</a>
+    </div>
+    
+    <script>
+        // Clear the cart
+        localStorage.removeItem('orynnCart');
+        updateCartCount();
+    </script>
+</section>
+{% endblock %}

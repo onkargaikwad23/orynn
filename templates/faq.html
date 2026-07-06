@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="faq-page">
+    <div class="faq-container">
+        <h1 class="section-title">Frequently Asked Questions</h1>
+        
+        <div class="faq-list">
+            <div class="faq-item active">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is Orynn?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Orynn is a universe-inspired clothing brand that combines cosmic designs with empowering affirmations. Every piece is designed to remind you of your connection to the infinite cosmos and your limitless potential.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What materials do you use?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    We use premium quality, eco-friendly materials. Our t-shirts are 100% organic cotton, hoodies are a cotton-polyester blend for comfort and durability, and all our products are produced using ethical manufacturing practices.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I find my size?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    We offer sizes XS through 3XL. For the most accurate fit, please refer to our size guide available on each product page. Our fits are true to size, but if you prefer a looser fit, we recommend sizing up.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How long does shipping take?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Domestic orders typically arrive within 5-7 business days. International shipping can take 10-14 business days depending on the destination. You will receive a tracking number once your order is shipped.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is your return policy?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    We offer a 30-day return policy for unworn, unwashed items with original tags attached. Please visit our Refund Policy page for detailed information on how to initiate a return.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Do you ship internationally?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! We ship to most countries worldwide. International shipping rates and delivery times vary by location. All applicable customs fees, duties, and taxes are the responsibility of the customer.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I care for my Orynn clothing?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    To preserve the quality of your cosmic apparel, we recommend washing inside out in cold water, hanging to dry, and avoiding bleach or harsh detergents. This helps maintain the integrity of the designs and affirmations.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I cancel or modify my order?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Orders can be cancelled or modified within 2 hours of placement. After that, the order enters processing and cannot be changed. Please contact us immediately if you need to make changes to your order.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What payment methods do you accept?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    We accept all major credit and debit cards (Visa, Mastercard, American Express, Discover) through our secure Stripe payment gateway. Your payment information is encrypted and never stored on our servers.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What are affirmations?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Affirmations are positive statements that can help you challenge and overcome self-sabotaging thoughts. When you repeat them often and believe in them, you can start to make positive changes. Each Orynn piece carries a unique affirmation to inspire and empower you throughout your day.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleFaq(element) {
+    const item = element.parentElement;
+    item.classList.toggle('active');
+}
+</script>
+{% endblock %}

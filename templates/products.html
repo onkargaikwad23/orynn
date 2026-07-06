@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="products-page">
+    <div class="container">
+        <h1 class="section-title">Our Collection</h1>
+        
+        <div class="filter-bar">
+            <a href="/products" class="filter-btn {% if not current_category %}active{% endif %}">All</a>
+            {% for cat in categories %}
+            <a href="/products?category={{ cat }}" class="filter-btn {% if current_category == cat %}active{% endif %}">{{ cat }}</a>
+            {% endfor %}
+        </div>
+        
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <a href="/product/{{ product.id }}" style="text-decoration: none; color: inherit;">
+                    <div class="product-image">
+                        <span class="placeholder-icon">✦</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">{{ product.category }}</div>
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-description">{{ product.description[:120] }}{% if product.description|length > 120 %}...{% endif %}</p>
+                        <div class="product-footer">
+                            <span class="product-price">${{ "%.2f"|format(product.price) }}</span>
+                            <button class="btn btn-primary btn-small" onclick="event.preventDefault(); addToCart({{ product.id }}, '{{ product.name }}', {{ product.price }})">Add to Cart</button>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if not products %}
+        <div class="cart-empty">
+            <div class="cart-empty-icon">🌌</div>
+            <h2>No products found</h2>
+            <p style="color: var(--text-secondary);">Check back soon for new cosmic drops!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

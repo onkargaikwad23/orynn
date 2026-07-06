@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orynn - How to Run</title>
+    <style>
+        body { background: #0a0a1a; color: #f0e8ff; font-family: 'Segoe UI', Arial, sans-serif; padding: 2rem; max-width: 800px; margin: 0 auto; }
+        h1 { color: #f0c040; }
+        h2 { color: #e040a0; }
+        code { background: #1a0a2e; padding: 0.2rem 0.5rem; border-radius: 5px; color: #40e0d0; }
+        pre { background: #1a0a2e; padding: 1rem; border-radius: 10px; overflow-x: auto; border: 1px solid rgba(255,255,255,0.1); }
+        .step { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 1.5rem; margin: 1rem 0; }
+        .btn { display: inline-block; padding: 0.8rem 2rem; background: linear-gradient(135deg, #f0c040, #ff6b35); color: #0a0a1a; text-decoration: none; border-radius: 50px; font-weight: bold; margin-top: 1rem; }
+        .check { color: #40f0a0; }
+    </style>
+</head>
+<body>
+    <h1>✦ ORYNN UNIVERSE — How to Run</h1>
+    <p>Your website is fully built and ready to go! Just follow these steps:</p>
+
+    <div class="step">
+        <h2><span class="check">✓</span> Step 1: Open Terminal</h2>
+        <p>Open <strong>Command Prompt (cmd)</strong> or <strong>PowerShell</strong> and navigate to:</p>
+        <pre>cd "C:\Users\Admin\OneDrive\Desktop\Orynn"</pre>
+    </div>
+
+    <div class="step">
+        <h2><span class="check">✓</span> Step 2: Install Dependencies</h2>
+        <p>Run this command to install Flask and all required packages:</p>
+        <pre>pip install -r requirements.txt</pre>
+    </div>
+
+    <div class="step">
+        <h2><span class="check">✓</span> Step 3: (Optional) Set Up Stripe</h2>
+        <p>To accept real payments, update the Stripe keys in <code>.env</code>:</p>
+        <pre>STRIPE_PUBLISHABLE_KEY=pk_live_your_real_key
+STRIPE_SECRET_KEY=sk_live_your_real_key</pre>
+        <p>For testing, you can leave the default test keys (they'll use test mode).</p>
+    </div>
+
+    <div class="step">
+        <h2><span class="check">✓</span> Step 4: Start the Server</h2>
+        <p>Run the application:</p>
+        <pre>python run.py</pre>
+        <p>You'll see output like:</p>
+        <pre> * Serving Flask app 'app'
+ * Running on http://127.0.0.1:5000</pre>
+    </div>
+
+    <div class="step">
+        <h2><span class="check">✓</span> Step 5: Open in Browser</h2>
+        <p>Open your browser and go to:</p>
+        <pre>http://localhost:5000</pre>
+        <p>The database will be automatically created with <strong>8 seed products</strong> on first run!</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <h2>Your Website Includes:</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; text-align: left;">
+            <div>🏠 Home Page</div>
+            <div>🛍️ Products Page</div>
+            <div>📦 Product Details</div>
+            <div>🛒 Shopping Cart</div>
+            <div>💳 Stripe Payments</div>
+            <div>📖 About Us</div>
+            <div>❓ FAQ</div>
+            <div>🔒 Privacy Policy</div>
+            <div>💰 Refund Policy</div>
+            <div>📋 Terms & Conditions</div>
+            <div>🌌 Cosmic Theme</div>
+            <div>📱 Mobile Friendly</div>
+        </div>
+        <p style="margin-top: 2rem; color: #f0c040; font-size: 1.2rem;">
+            ✦ Wear the universe. Be the energy. ✦
+        </p>
+    </div>
+</body>
+</html>
